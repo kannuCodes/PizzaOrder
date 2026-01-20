@@ -1,0 +1,195 @@
+{% load static %}
+
+<html>
+    <head>
+        <meta charset="UTF-8" /> 
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>My Pizza Page</title>
+
+        <style>
+        .circle-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        </style>
+    </head>
+    <body>
+        <header style="background-color:#6f66ec; padding:20px; text-align: center;">
+            <h1 style="text-align:center;">MyPizza World</h1>
+        </header>
+
+        <main>
+            <h2>Choose the PIZZA</h2>
+
+            <div style="display:flex; justify-content: center; gap:40px;">
+                <div>
+                    <img src="{% static 'newApp/margherita.jpg' %}" class="circle-img" alt="Margherita" >
+                    <p><strong>Margherita</strong></p>
+                </div>
+
+                <div>
+                    <img src="{% static 'newApp/pepperroni.jpg' %}"  class="circle-img" alt="Pepperroni" >
+                    <p><strong>Pepperroni</strong></p>
+                </div> 
+
+                <div>
+                    <img src="{% static 'newApp/hawaiian.jpg' %}" alt="Hawaiian" class="circle-img">
+                    <p><strong>Hawaiian</strong></p>
+                </div>
+            </div>
+
+            <div style="display:flex; justify-content: center; gap:40px;">
+                <div>
+                    <img src="{% static 'newApp/chicago.jpg' %}" alt="Chicago" class="circle-img">
+                    <p><strong>Chicago</strong></p>
+                </div>
+
+                <div>
+                    <img src="{% static 'newApp/neapolitan.jpg' %}" alt="Pepperroni" class="circle-img">
+                    <p><strong>Neapolitan</strong></p>
+                </div> 
+
+                <div>
+                    <img src="{% static 'newApp/california.jpg' %}" alt="Hawaiian" class="circle-img">
+                    <p><strong>California</strong></p>
+                </div>
+            </div>
+
+            
+            <form method="POST" style="text-align:center; margin-top:30px;"> 
+                {% csrf_token %}
+
+                <label>Pizza Size:</label>
+                <select name="size"> 
+                    <option value="S">S</option>
+                    <option value="R">R</option>
+                    <option value="L">L</option>
+                </select>
+
+                <br><br>
+
+                <label>Extra Items?</label>
+                <select name="extra"> 
+                    <option value="N">No</option>
+                    <option value="Y">Yes</option>
+                </select>
+
+                <br><br>
+
+                <label>Extra Item:</label>
+                <select name="item"> 
+                    <option value="">None</option>
+                    <option value="1">Cheese</option>
+                    <option value="2">Extra Veggies</option>
+                    <option value="3">Double Cheese</option>
+                </select>
+
+                <br><br>
+
+                <label>Taste Enhancer?</label>
+                <select name="extra_item"> 
+                    <option value="N">No</option>
+                    <option value="Y">Yes</option>
+                </select>
+
+                <br><br>
+
+                <label>Taste Enhancer Type:</label>
+                <select name="taste_enhancer"> 
+                    <option value="">None</option>
+                    <option value="1">Oregano</option>
+                    <option value="2">Chilli Flakes</option>
+                    <option value="3">Both</option>
+                </select>
+
+                <br><br>
+
+                <button type="submit">Calculate Bill</button> 
+            </form>
+
+            
+            {% if message %} 
+                <p style="color:blue; text-align:center;">{{ message }}</p> 
+            {% endif %} 
+
+            {% if bill %} 
+                <h2 style="text-align:center;">Your billing amount is ${{ bill }}</h2> 
+            {% endif %} 
+
+        </main>
+
+        <footer style="background-color:#6f66ec; padding:20px; text-align: center;">
+            <p>&copy; 2026 My Practice Page</p>
+        </footer>
+
+    </body>
+</html>
+
+
+
+<!-- <html>
+    <head>
+        <meta charset="UTF-8" /> 
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>My Pizza Page</title>
+    </head>
+    <body>
+        <header style="background-color:#6f66ec; padding:20px; text-align: center;">
+            <h1 style="text-align:center;">MyPizza World</h1>
+        </header>
+
+        <main>
+            <h2>Choose the PIZZA</h2>
+
+            <div style="display:flex; justify-content: center; gap:40px;">
+                <div>
+                    <img src="margherita.jpg" alt="Margherita" width="150" height="150" style="border-radius: 50;">
+                    <p><strong>Margherita</strong></p>
+                </div>
+
+                <div>
+                    <img src="pepperroni.jpg" alt="Pepperroni" width="150" height="150" style="border-radius: 50;">
+                    <p><strong>Pepperroni</strong></p>
+                </div> 
+
+                <div>
+                    <img src="hawaiian.jpg" alt="Hawaiian" width="150" height="150" style="border-radius: 50;">
+                    <p><strong>Hawaiian</strong></p>
+                </div>
+            </div>
+            <div style="display:flex; justify-content: center; gap:40px;">
+                <div>
+                    <img src="margherita.jpg" alt="Margherita" width="150" height="150" style="border-radius: 50;">
+                    <p><strong>Margherita</strong></p>
+                </div>
+
+                <div>
+                    <img src="pepperroni.jpg" alt="Pepperroni" width="150" height="150" style="border-radius: 50;">
+                    <p><strong>Pepperroni</strong></p>
+                </div> 
+
+                <div>
+                    <img src="hawaiian.jpg" alt="Hawaiian" width="150" height="150" style="border-radius: 50;">
+                    <p><strong>Hawaiian</strong></p>
+                </div>
+            </div>
+
+            {% if message %}
+                <p style="color:blue; text-align:center;">{{ message }}</p>
+            {% endif %}
+
+            {% if bill %}
+                <h2 style="text-align:center;">Your billing amount is ${{ bill }}</h2>
+            {% endif %}
+
+        </main>
+
+        <footer style="background-color:#6f66ec; padding:20px; text-align: center;">
+            <p>&copy; 2026 My Practice Page</p>
+        </footer>
+
+    </body>
+</html>
+ -->

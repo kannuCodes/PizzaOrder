@@ -1,0 +1,12 @@
+# Ignore Django stuff
+*.pyc
+__pycache__/
+db.sqlite3
+env/
+*.log
+
+# Ignore the unwanted app
+rollarcoaster/
+
+# Ignore OS files
+.DS_Store
